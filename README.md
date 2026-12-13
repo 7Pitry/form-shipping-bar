@@ -82,15 +82,7 @@ add_filter('form_shipping_default_threshold', function ($threshold) {
 
 ### Customize the shipping message
 
-```php
-add_filter('form_shipping_message_text', function ($message, $total, $threshold) {
-    if ($total >= $threshold) {
-        return 'Congratulations! Free shipping is available.';
-    }
 
-    return $message;
-}, 10, 3);
-```
 
 ### React to free shipping being unlocked
 
@@ -121,3 +113,51 @@ The order value is currently provided through shortcode attributes. The plugin d
 - Added the free shipping unlocked action.
 - Enabled external customization of the default threshold.
 - Enabled customization of the shipping status message.
+
+## WooCommerce Integration
+
+Since version 0.4.0, FORM Shipping Bar automatically retrieves the current WooCommerce cart value after discounts, excluding shipping and taxes.
+
+### Usage
+
+Automatic cart value:
+
+```text
+[form_shipping]
+```
+
+Custom free shipping threshold:
+
+```text
+[form_shipping threshold="300"]
+```
+
+Manual cart value override:
+
+```text
+[form_shipping total="150" threshold="200"]
+```
+
+### Features
+
+- Automatic WooCommerce cart integration
+- Manual cart value override
+- Configurable free shipping threshold
+- Input validation
+- WooCommerce availability handling
+- Backward compatibility with existing shortcodes
+
+### Limitations
+
+- Cart changes require a page refresh to update the progress bar.
+- The plugin displays free shipping information. Shipping methods must be configured separately in WooCommerce.
+
+## Changelog
+
+### 0.4.0
+
+- Added WooCommerce cart integration.
+- Added fallback handling for unavailable carts.
+- Improved output escaping.
+- Refactored function names using the fsb_ prefix.
+- Improved currency formatting.
